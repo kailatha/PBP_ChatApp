@@ -14,7 +14,6 @@ import {
 } from "react-native";
 import { signOutUser, uploadImageToStorage, auth } from '../firebase.ts';
 import { clearUserCredentials } from '../mmkvStorage';
-// Firestore was removed; chat uses local cache only in this simplified build.
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../App";
 import { getCachedMessages, saveCachedMessages } from '../mmkvStorage';
@@ -80,7 +79,6 @@ export default function ChatScreen({ route, navigation }: Props) {
   const localPendingRef = React.useRef<MessageType[]>([]);
 
   useEffect(() => {
-    // Firestore removed — use cached/local messages only.
     // Messages are initialized from `getCachedMessages()` above; no live subscription available.
     return () => {};
   }, []);
@@ -119,7 +117,6 @@ export default function ChatScreen({ route, navigation }: Props) {
 
     sendingRef.current = true;
     setSending(true);
-    // no server roundtrip in this simplified build
     sendingRef.current = false;
     setSending(false);
   };
